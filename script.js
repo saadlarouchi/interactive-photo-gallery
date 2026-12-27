@@ -1,20 +1,11 @@
-const display = document.getElementById("image");
-
 function upDate(previewPic) {
-  display.textContent = previewPic.alt;
-  display.style.backgroundImage = 'url("' + previewPic.src + '")';
-  display.classList.add("showing");
+  var image = document.getElementById("image");
+  image.innerHTML = previewPic.alt;
+  image.style.backgroundImage = "url('" + previewPic.src + "')";
 }
 
 function unDo() {
-  display.style.backgroundImage = "url('')";
-  display.textContent = "Hover over an image below to display here.";
-  display.classList.remove("showing");
+  var image = document.getElementById("image");
+  image.innerHTML = "Hover over an image below to display here.";
+  image.style.backgroundImage = "url('')";
 }
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") unDo();
-});
-document.addEventListener("click", event => {
-  if (!event.target.matches(".preview")) unDo();
-});
